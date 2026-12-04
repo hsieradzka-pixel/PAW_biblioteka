@@ -1,5 +1,7 @@
+
 from django.shortcuts import get_object_or_404, render
 
+from .forms import BookForm
 from .models import Author, Book
 
 
@@ -147,4 +149,22 @@ def author_detail(request, author_id):
         request,
         "biblioteka/author_detail.html",
         context,
+    )
+
+def book_add(request):
+    form = BookForm()
+
+    context = {
+        "form": form,
+    }
+
+    return render(
+        request,
+        "biblioteka/book_form.html",
+        context,
+    )
+def book_edit(request, book_id):
+    book = get_object_or_404(
+        Book,
+        id=book_id,
     )
